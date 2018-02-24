@@ -1,7 +1,7 @@
 | Function        | `param1` | `param2`  | `param3` |
 | ------------- |:-------------:| -----:|-----:|
 | `NONE` |  |  |  | 
-| `CONTROLLINGTHEGATEWAYLOCK` |  |  |  |
+| `CONTROLLINGTHEGATEWAYLOCK` | opening time in ms, 500 - 10000 | id of the opening sensor |  |
 | `CONTROLLINGTHEGATE` |  |  |  |
 | `CONTROLLINGTHEGARAGEDOOR` |  |  |  |
 | `THERMOMETER` |  |  |  |
