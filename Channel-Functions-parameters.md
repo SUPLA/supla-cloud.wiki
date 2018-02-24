@@ -4,9 +4,9 @@
 | `CONTROLLINGTHEGATEWAYLOCK` | opening time in ms, 500 - 10000 | id of the opening sensor |  |
 | `CONTROLLINGTHEGATE` | opening time in ms, 500 - 2000 | id of the opening sensor | id of the secondary opening sensor |
 | `CONTROLLINGTHEGARAGEDOOR` | opening time in ms, 500 - 2000 | id of the opening sensor  |  |
-| `THERMOMETER` |  | temperature adjustment in 0.001&deg;C, -1000 - 1000 |  |
-| `HUMIDITY` |  |  | humidity adjustment in 0.001%, -1000 - 1000 |
-| `HUMIDITYANDTEMPERATURE` |  | temperature adjustment in 0.001&deg;C, -1000 - 1000 | humidity adjustment in 0.001%, -1000 - 1000 |
+| `THERMOMETER` |  | temperature adjustment in 0.01&deg;C, -1000 - 1000 |  |
+| `HUMIDITY` |  |  | humidity adjustment in 0.01%, -1000 - 1000 |
+| `HUMIDITYANDTEMPERATURE` |  | temperature adjustment in 0.01&deg;C, -1000 - 1000 | humidity adjustment in 0.01%, -1000 - 1000 |
 | `OPENINGSENSOR_GATEWAY` | id of the controlling channel |  | inverted logic (0 or 1) |
 | `OPENINGSENSOR_GATE` | id of the controlling channel | id of the secondary controlling channel | inverted logic (0 or 1) |
 | `OPENINGSENSOR_GARAGEDOOR` | id of the controlling channel |  | inverted logic (0 or 1) |
