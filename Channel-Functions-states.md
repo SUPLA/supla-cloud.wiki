@@ -13,21 +13,20 @@
 | `NOLIQUIDSENSOR` | `{"hi": true}` | see above |
 | `CONTROLLINGTHEDOORLOCK` | `{"hi": true}` | see above |
 | `OPENINGSENSOR_DOOR` | `{"hi": true}` | see above |
-
-| `CONTROLLINGTHEROLLERSHUTTER` | opening time in 0.1s, 0 - 3000 | id of the opening sensor |  |
-| `OPENINGSENSOR_ROLLERSHUTTER` | id of the controlling channel |  | inverted logic (0 or 1) |
-| `POWERSWITCH` |  |  |  | 
-| `LIGHTSWITCH` |  |  |  | 
-| `DIMMER` |  |  |  | 
-| `RGBLIGHTING` |  |  |  | 
-| `DIMMERANDRGBLIGHTING` |  |  |  | 
-| `DEPTHSENSOR` |  |  |  | 
-| `DISTANCESENSOR` |  |  |  | 
-| `OPENINGSENSOR_WINDOW` |  |  | inverted logic (0 or 1) | 
-| `MAILSENSOR` |  |  | inverted logic (0 or 1) | 
-| `WINDSENSOR` |  |  |  | 
-| `PRESSURESENSOR` |  |  |  | 
-| `RAINSENSOR` |  |  |  | 
-| `WEIGHTSENSOR` |  |  |  | 
-| `WEATHER_STATION` |  |  |  | 
-| `STAIRCASETIMER` | on time in 0.1s, 0 - 36000  |  |  | 
+| `CONTROLLINGTHEROLLERSHUTTER` | `{"hi": true, "is_calibrating": false, "shut": 42}` | `hi` is either `true` or `false` depending on paired opening sensor state; the `hi` value is provided only if the channel has [`param2`](https://github.com/SUPLA/supla-cloud/wiki/Channel-Functions-parameters) set (i.e. has opening sensor chosen); the `is_calibrating` is `true` if the roller shutter has calibration in progres or if it hasn't been finished for whatever reason; `shut` is provided regardles off `is_calibrating` state and is an integer from 0 to 100, meaning the percantage of rolette being closed |
+| `OPENINGSENSOR_ROLLERSHUTTER` | `{"hi": true}` | `hi` is either `true` or `false` depending on sensor state |
+| `POWERSWITCH` | `{"on": true}` | `on` is either `true` or `false` depending on the switch state |
+| `LIGHTSWITCH` | `{"on": true}` | see above |
+| `DIMMER` | `{"brightness": 42}` | `brightness` contains current dimmer brightness value in percent, integer from 0 to 100 | 
+| `RGBLIGHTING` | `{"color": , "color_brightness": 42}` | `color` contains the integer value of a current color, ranging from `0x1` to `0xFFFFFF`; `color_brightness` is a color brightness in percent, integer from 0 to 100 | 
+| `DIMMERANDRGBLIGHTING` | `{"brightness": 42, "color": , "color_brightness": 42}` | see above | 
+| `DEPTHSENSOR` | `{"depth": 34.3}` | `depth` contains current sensor value | 
+| `DISTANCESENSOR` | `{"distance": 34.3}` | `distance` contains current sensor value  | 
+| `OPENINGSENSOR_WINDOW` | `{"hi": true}` | `hi` is either `true` or `false` depending on sensor state | 
+| `MAILSENSOR` | `{"hi": true}` | see above |
+| `WINDSENSOR` | `{}` | | 
+| `PRESSURESENSOR` | `{}` | | 
+| `RAINSENSOR` | `{}` | |
+| `WEIGHTSENSOR` | `{}` | |
+| `WEATHER_STATION` | `{}` | | 
+| `STAIRCASETIMER` | `{"on": true}` | `on` is either `true` or `false` depending on the switch state | 
