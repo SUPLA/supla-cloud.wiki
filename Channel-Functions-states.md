@@ -18,8 +18,8 @@
 | `POWERSWITCH` | `{"on": true}` | `on` is either `true` or `false` depending on the switch state |
 | `LIGHTSWITCH` | `{"on": true}` | see above |
 | `DIMMER` | `{"brightness": 42}` | `brightness` contains current dimmer brightness value in percent, integer from 0 to 100 | 
-| `RGBLIGHTING` | `{"color": , "color_brightness": 42}` | `color` contains the integer value of a current color, ranging from `0x1` to `0xFFFFFF`; `color_brightness` is a color brightness in percent, integer from 0 to 100 | 
-| `DIMMERANDRGBLIGHTING` | `{"brightness": 42, "color": , "color_brightness": 42}` | see above | 
+| `RGBLIGHTING` | `{"color": "0x7A266B", "color_brightness": 42}` | `color` contains the integer (hex) value of a current color, ranging from `0x000001` to `0xFFFFFF`; `color_brightness` is a color brightness in percent, integer from 0 to 100 | 
+| `DIMMERANDRGBLIGHTING` | `{"brightness": 42, "color": "0x7A266B", "color_brightness": 42}` | see above | 
 | `DEPTHSENSOR` | `{"depth": 34.3}` | `depth` contains current sensor value | 
 | `DISTANCESENSOR` | `{"distance": 34.3}` | `distance` contains current sensor value  | 
 | `OPENINGSENSOR_WINDOW` | `{"hi": true}` | `hi` is either `true` or `false` depending on sensor state | 
