@@ -10,10 +10,10 @@ Common suffixes:
 | `account_r` | `GET /users/current` | Access basic user data. |
 | `account_rw` | `* /users/current` | Update user account details. |
 | `channels_r` | `GET /channels/**` | List, view details of Channels. |
-| `channels_rw` | `GET|PUT /channels/**` | List, update, view details of Channels. |
+| `channels_rw` | `GET\|PUT /channels/**` | List, update, view details of Channels. |
 | `channels_ea` | `PATCH /channels/**` | Execute action on Channels. |
 | `channelgroups_r` | `GET /channel-groups/**` | List, view details of Channel groups. |
-| `channelgroups_rw` | `GET|PUT|POST /channel-groups/**` | Create, list, update, view details of Channel groups. |
+| `channelgroups_rw` | `GET\|PUT\|POST /channel-groups/**` | Create, list, update, view details of Channel groups. |
 | `channelgroups_ea` | `PATCH /channel-groups/**` | Execute action on Channel Groups. |
 | `clientapps_r` | `GET /client-apps/**` | List Client Apps (aka Smartphones). |
 | `clientapps_rw` | `* /client-apps/**` | List, update, delete Client Apps (aka Smartphones). |
