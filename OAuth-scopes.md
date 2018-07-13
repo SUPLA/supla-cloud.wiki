@@ -1,3 +1,8 @@
+Common suffixes:
+* `_r` stands for *Read Only*
+* `_rw` stands for *Read & Write*
+* `_ea` stands for *Execute Action*
+
 | Scope | Accessible endpoints | Description |
 | ------------- |-------------|---|
 | `accessids_r` | `GET /accessids/**` | List, view details of Access Identifiers. |
