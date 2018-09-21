@@ -1,7 +1,7 @@
 | Function        | State (example) | Description |
 | ------------- |-------------|-----|
 | `NONE` | `{}` | - | 
-| `CONTROLLINGTHEGATEWAYLOCK` | `{"hi": true}` | `hi` is either `true` or `false` depending on paired opening sensor state; the `hi` value is provided only if the channel has [`param2`](https://github.com/SUPLA/supla-cloud/wiki/Channel-Functions-parameters) set (i.e. has opening sensor chosen) |
+| `CONTROLLINGTHEGATEWAYLOCK` | `{"hi": true, "partial_hi": false}` | `hi` is either `true` or `false` depending on paired opening sensor state; the `hi` value is provided only if the channel has [`param2`](https://github.com/SUPLA/supla-cloud/wiki/Channel-Functions-parameters) set (i.e. has opening sensor chosen); `partial_hi` is either `true` or `false` depending on paired secondary opening sensor state; the `partial_hi` value is provided only if the channel has [`param3`](https://github.com/SUPLA/supla-cloud/wiki/Channel-Functions-parameters) set (i.e. has secondary opening sensor chosen) |
 | `CONTROLLINGTHEGATE` | `{"hi": true}` | see above |
 | `CONTROLLINGTHEGARAGEDOOR` | `{"hi": true}` | see above |
 | `THERMOMETER` | `{"temperature": 20.38}` | `temperature` contains current value of temperature provided by the sensor (including [possibly configured delta adjustment](https://github.com/SUPLA/supla-cloud/wiki/Channel-Functions-parameters)), in Celsius |
