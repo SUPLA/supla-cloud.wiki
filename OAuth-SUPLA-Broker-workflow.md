@@ -25,7 +25,7 @@
      1. If they do not match, Broker returns a 403 error. This error is passed through to the calling app. We quit the workflow.
      1. Otherwise, Broker returns target clientId and target client secret (because we asked for it), e.g. `SS2`
 1. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token. It executes a API-API query to the target SUPLA Cloud instance: `POST https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token` with the POST data `client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
-1. The target Cloud instance falls into 2.i., issuing the token. The response its being forwarded to the calling app.
+1. The target Cloud instance falls into 2.i. Its response is being forwarded to the calling app.
 
 # III. Acquiring the access token with the given refresh token
 
