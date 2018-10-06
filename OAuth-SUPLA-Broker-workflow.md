@@ -1,22 +1,31 @@
+# I. Acquiring the authCode with the Broker
+
 1. External app tries to authenticate in the SUPLA Cloud with the following URL: `https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
 2. SUPLA Cloud checks if `XXX` client exists in the database.
-    1. If it does, the "normal" oauth process begins.
-    1. If there is no `XXX` client here and the application has configured the supla_oauth_broker_url setting, the normal login form contains two extra radio buttons: [ ] supla.org account, [ ] custom SUPLA Cloud server. User has to choose the correct option and provide a full URL address to his own SUPLA Cloud instance when the second option is selected.
-3. User fills the username and the password and sends it to the server. It then finds an appropriate address of the SUPLA Cloud instance (either by autodiscovering the user by username or by using the address to the custom instance provided).
-4. The obtained target SUPLA Cloud address and client id requested by the app are used to call this method. It, in turn, queries the SUPLA OAuth Broker to find out if there is a registered server with this address and the requested app.
-    1. If it does, the SUPLA OAuth Broker returns clientId for the same application in the target instance.
-    1. If it does not, the Broker returns 404 and an appropriate message is displayed to the user.
-5. Provided that the Broker has returned the mapping with clientId `YYY`, server now responds to the browser that it should send the username and password given by the user to the following address: `https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
-6. If the credentials are valid, the user is being authenticated and can authorize the app. If not, the error is being displayed, but the form does not contain the extra radio buttons (we fall into 2.a. here).
-7. After the successfull authorization, target Cloud instance redirects user to the redirect_uri given in the authorization URL with the authCode (e.g. `AAA`). AuthCode contains the target server address encoded inside.
-8. External app now tries to use this authCode to obtain a token, so it sends a request again: `https://cloud.supla.org/oauth/v2/token?client_id=XXX&client_secret=SS1&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
-9. SUPLA Cloud check if given AuthCode is for the current instance.
-    1. If it does, "normal" AuthCode checking and issuing token takes place.
-    1. If it does not, it decodes the target SUPLA Cloud instance URL address from the code given. Then it uses this method again, passing client id (`XXX`), secret (`SS1`) and decoded cloud address.
-10. SUPLA OAuth Broker verifies if the clientId and secret match.
-     1. If they do not match, Broker returns a 403 error. This error is passed through to the calling app.
-     1. Otherwise, Broker returns target clientId and target client secret (because we asked for it), e.g. `SS2`
-11. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token: `https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token?client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
-12. The target Cloud instance falls into 9.a., issuing the token and redirecting to the external app.
+    1. If it does, the "normal" oauth process begins. If the user authenticates successfully and grants the application, it is being given an `authCode` to the `redirect_uri` provided in the URL. AuthCode contains the target server address encoded inside. We quit this workflow.
+    1. If it does not exist:
+        1. If the instance is authorized in the broker (i.e. user has registered it in the broker and paired via given authorization token), it queries the broker, using the given authorization token, whether it contains such clientId for its address. If it has just been created (step X.X), the broker responds with clientId, secret, redirect URIs, client name and the instance creates a new OAuth client with given data and `ADMIN` type. Now we fall into 2.i. For security reasons, it should not be possible to query for the secret again.
+        1. If the instance is not authorized in broker or broker did not issue a clientId/secret pair and the application has configured the `supla_oauth_broker_url` setting (this makes sense only for "our" instances svrX), the application renders a special broker-login form, that contains only username and a checkbox "custom SUPLA Cloud server". If user selects this checkbox, he must provide a custom domain name or IP address that points to his own SUPLA Cloud instance (we requie SSL here, so only a domain/IP).
+        1. If neither of above succedeed, the standard error when invalid clientId is given should be returned to the user and we quit this workflow.
+3. User fills the username and (possibly) the SUPLA Cloud domain/IP and submits. SUPLA Cloud finds an appropriate address of the target SUPLA Cloud instance (either by autodiscovering the user by username or by using the address to the custom instance provided).
+4. The obtained target SUPLA Cloud address and client id requested by the app are used to query the SUPLA OAuth Broker to find out if there is a registered server with this address.
+    1. If it does, the SUPLA OAuth Broker returns clientId for the same application in the target instance (without secret!). The clientId is sent to the browser.
+    1. If it does not, the Broker returns 404 and an appropriate message is displayed to the user. We are back to 2.ii.b.
+5. The browser receives the target clientId (e.g. `YYY`). Browser redirects to the target instance with new clientId and all of the remaining parameters unchanged: `https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
+6. Now, the target SUPLA Cloud instance falls into 2.
 
- Issuing the token with a refresh token is achieved in the same way (points 8-12), because the refresh token has target SUPLA Cloud instance URL encoded inside, too.
+# II. Acquiring the access token with the given authCode
+
+1. External app tries to use the received `authCode` (e.g. `AAA`) to obtain a token. It sends a normal request for this: `https://cloud.supla.org/oauth/v2/token?client_id=XXX&client_secret=SS1&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
+1. SUPLA Cloud checks if given AuthCode is for the current instance.
+    1. If it does, "normal" AuthCode checking and issuing token takes place. It contains the target server address encoded inside. We quit this workflow. 
+    1. If it does not, it decodes the target SUPLA Cloud instance URL address from the code given. Then it queries the Broker, passing client id (`XXX`), secret (`SS1`) and decoded cloud address.
+1. SUPLA OAuth Broker verifies if the clientId and secret match.
+     1. If they do not match, Broker returns a 403 error. This error is passed through to the calling app. We quit the workflow.
+     1. Otherwise, Broker returns target clientId and target client secret (because we asked for it), e.g. `SS2`
+1. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token. It executes a API-API query to the target SUPLA Cloud instance: `POST https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token?client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
+1. The target Cloud instance falls into 2.i., issuing the token. The response is being returned to the calling app.
+
+# III. Acquiring the access token with the given refresh token
+
+This is achieved in the same way as II, because the refresh token has target SUPLA Cloud instance URL encoded inside, too.
