@@ -1,6 +1,6 @@
 # I. Acquiring the authCode with the Broker
 
-1. External app tries to authenticate in the SUPLA Cloud with the following URL: `https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
+1. External app tries to authenticate in the SUPLA Cloud with the following URL: `GET https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
 2. SUPLA Cloud checks if `XXX` client exists in the database.
     1. If it does, the "normal" oauth process begins. If the user authenticates successfully and grants the application, it is being given an `authCode` to the `redirect_uri` provided in the URL. AuthCode contains the target server address encoded inside. We quit this workflow.
     1. If it does not exist:
@@ -12,18 +12,18 @@
     1. If it does, the SUPLA OAuth Broker returns clientId for the same application in the target instance (without secret!). The clientId is sent to the browser. 
         1. If the clientId does not exist at the query moment, but the server is registered in the Broker (i.e. this is the 1st time someone tries to authorize this app in this server), the clientId and secret are generated now. The target instance will query for them in a moment (2.ii.a).
     1. If it does not, the Broker returns 404 and an appropriate message is displayed to the user. We are back to 2.ii.b.
-5. The browser receives the target clientId (e.g. `YYY`). Browser redirects to the target instance with new clientId and all of the remaining parameters unchanged: `https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the target SUPLA Cloud instance falls into 2.
+5. The browser receives the target clientId (e.g. `YYY`). Browser redirects to the target instance with new clientId and all of the remaining parameters unchanged: `GET https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the target SUPLA Cloud instance falls into 2.
 
 # II. Acquiring the access token with the given authCode
 
-1. External app tries to use the received `authCode` (e.g. `AAA`) to obtain a token. It sends a normal request for this: `https://cloud.supla.org/oauth/v2/token?client_id=XXX&client_secret=SS1&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
+1. External app tries to use the received `authCode` (e.g. `AAA`) to obtain a token. It sends a normal request for this: `POST https://cloud.supla.org/oauth/v2/token` with the POST data `client_id=XXX&client_secret=SS1&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
 1. SUPLA Cloud checks if given AuthCode is for the current instance.
     1. If it does, "normal" AuthCode checking and issuing token takes place. It contains the target server address encoded inside. We quit this workflow. 
     1. If it does not, it decodes the target SUPLA Cloud instance URL address from the code given. Then it queries the Broker, passing client id (`XXX`), secret (`SS1`) and decoded cloud address.
 1. SUPLA OAuth Broker verifies if the clientId and secret match.
      1. If they do not match, Broker returns a 403 error. This error is passed through to the calling app. We quit the workflow.
      1. Otherwise, Broker returns target clientId and target client secret (because we asked for it), e.g. `SS2`
-1. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token. It executes a API-API query to the target SUPLA Cloud instance: `POST https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token?client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
+1. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token. It executes a API-API query to the target SUPLA Cloud instance: `POST https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token` withe the POST data `client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
 1. The target Cloud instance falls into 2.i., issuing the token. The response is being returned to the calling app.
 
 # III. Acquiring the access token with the given refresh token
