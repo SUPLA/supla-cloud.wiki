@@ -17,10 +17,11 @@
 # II. Acquiring the access token with the given authCode
 
 1. External app tries to use the received `authCode` (e.g. `AAA`) to obtain a token. It sends a normal request for this: `POST https://cloud.supla.org/oauth/v2/token` with the POST data `client_id=XXX&client_secret=SS1&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
-1. SUPLA Cloud checks if given AuthCode is for the current instance.
+1. SUPLA Cloud checks if given AuthCode belongs to the current instance by decoding the target SUPLA Cloud instance domain name/IP.
     1. If it does, "normal" AuthCode checking and issuing token takes place. It contains the target server address encoded inside. We quit this workflow. 
-    1. If it does not, it decodes the target SUPLA Cloud instance URL address from the code given. Then it queries the Broker, passing client id (`XXX`), secret (`SS1`) and decoded cloud address.
-1. SUPLA OAuth Broker verifies if the clientId and secret match.
+    1. If it does not, it queries the Broker, passing client id (`XXX`), secret (`SS1`) and decoded cloud domain name/IP.
+    1. If the authCode is invalid (syntactially), the error is returned. We quit the workflow.
+1. SUPLA OAuth Broker verifies if the clientId and secret match. 
      1. If they do not match, Broker returns a 403 error. This error is passed through to the calling app. We quit the workflow.
      1. Otherwise, Broker returns target clientId and target client secret (because we asked for it), e.g. `SS2`
 1. SUPLA Cloud uses the target clientId, target secret and the authCode to issue a token. It executes a API-API query to the target SUPLA Cloud instance: `POST https://OBTAINED_CLOUD_ADDRESS/oauth/v2/token` withe the POST data `client_id=YYY&client_secret=SS2&redirect_uri=http://externalapp.com/authorize&grant_type=authorization_code&code=AAA`
