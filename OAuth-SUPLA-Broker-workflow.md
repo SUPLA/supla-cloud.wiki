@@ -23,7 +23,7 @@
     1. If it does, the Autodiscover returns clientId for the same application in the Target Cloud (without secret!). The clientId is sent to the browser. 
         1. If the clientId does not exist in Autodiscover at the query moment, but the Target Cloud is registered there (i.e. this is the 1st time someone tries to authorize this app in this Target Cloud), the clientId and secret are generated now. The Target Cloud will query for them in a moment (2.ii.a).
     1. If it does not, the Autodiscover returns 404 and an appropriate message is displayed to the user in Broker Cloud. We are back to 2.ii.b.
-5. The browser receives the target clientId (e.g. `YYY`). Browser redirects to the target instance with new clientId and all of the remaining parameters unchanged: `GET https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the target SUPLA Cloud instance falls into 2.
+5. The browser (in Broker Cloud) receives the Target Cloud's clientId (e.g. `YYY`). Browser redirects to the Target Cloud with the new clientId and all of the remaining parameters unchanged: `GET https://TARGET_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the Target Cloud instance falls into 2.
 
 # II. Acquiring the access token with the given authCode
 
