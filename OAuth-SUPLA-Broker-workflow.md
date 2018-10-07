@@ -1,7 +1,7 @@
 # Glossary
 | Term | Definition |
 | ------------- |-------------|
-| Autodiscover | Service |
+| Autodiscover | A service [implemented aside SUPLA Cloud](https://github.com/SUPLA/supla-autodiscover) that is responsible for: 1) giving a target svrX official server for the given e-mail address, 2) storing a list of public OAuth Clients, 3) registering new Target Clouds and issuing the authorization tokens for them, 4) generating the clientId and secret for registered Target Clouds when Broker Cloud asks for this, 5) returning the clientId and ... |
 | Broker Cloud |  |
 | Target Cloud | |
 
