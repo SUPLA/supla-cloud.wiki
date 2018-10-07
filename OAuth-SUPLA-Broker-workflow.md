@@ -1,7 +1,10 @@
 # Glossary
 | Term | Definition |
 | ------------- |-------------|
-| Autodiscover | A service [implemented outside SUPLA Cloud](https://github.com/SUPLA/supla-autodiscover) that is responsible for: <ol><li>giving a target svrX official server for the given e-mail address</li><li>storing a list of public OAuth Clients</li><li>registering new Target Clouds and issuing the authorization tokens for them</li><li>generating the clientId and secret for registered Target Clouds when Broker Cloud asks for this</li><li>returning the clientId and</li></ol> |
+| clientId | Identifier of any OAuth application that is created in SUPLA Cloud. |
+| public OAuth Client | Application that was accepted by supla.org administrator and can be authenticated in any registered Target Clouds via Broker Cloud, because it is registered in the Autodiscover. |
+| mapped clientId | An identifier of the public OAuth Client in Target Cloud (can be different that the identifier of the same public OAuth Client in the Autodiscover) |
+| Autodiscover | A service [implemented outside SUPLA Cloud](https://github.com/SUPLA/supla-autodiscover) that is responsible for the following. <ol><li>Maintaining the list and giving a target svrX official server for the given e-mail address; this happens automatically during registration and authentication.</li><li>Storing a list of public OAuth Clients. Public OAuth clients are managed by the supla.org administrator.</li><li>Registering new Target Clouds and issuing the authorization tokens for them. Registering new Target Cloud can be done in a special form in Broker Cloud by any user.</li><li>Generating a mapped clientId and secret for given registered Target Cloud. This action can be issued only by a Broker Cloud, during the first authentication attempt to the given client and Target Cloud.</li><li>Returning a mapped clientId for given clientId and Target Cloud. The query might come from any Broker Cloud or an authorized Target Cloud (query about itself).</li><li>Returning a mapped clientId, secret, redirect URIs, client name and description for given clientId and Target Cloud. The query might come from any Broker Cloud or an authorized Target Cloud (query about itself).</li></ol> |
 | Broker Cloud |  |
 | Target Cloud | |
 
