@@ -19,10 +19,10 @@
         1. Else, if the instance is Broker Cloud, it renders a special broker-login form, that contains only username and a checkbox "custom SUPLA Cloud server". If user selects this checkbox, he must provide a custom domain name or IP address that points to his own Target Cloud (we requie SSL here, so only a domain/IP).
         1. If neither of above succedeed, the standard error when invalid clientId is given should be returned to the user and we quit this workflow.
 3. User fills the username and (possibly) the Target Cloud domain/IP and submits. SUPLA Cloud finds an appropriate address of the Target Cloud (either by autodiscovering the user by username or by using the address to the Target Cloud provided).
-4. The obtained Target Cloud address and clientId requested by the app are used to query the Autodiscover to find out if there is a registered Target Cloud with this domain name/IP.
+4. The obtained Target Cloud address and clientId requested by the app are used by Broker Cloud to query the Autodiscover to find out if there is a registered Target Cloud with this domain name/IP.
     1. If it does, the Autodiscover returns clientId for the same application in the Target Cloud (without secret!). The clientId is sent to the browser. 
-        1. If the clientId does not exist at the query moment, but the server is registered in the Autodiscover (i.e. this is the 1st time someone tries to authorize this app in this Target Cloud), the clientId and secret are generated now. The Target Cloud will query for them in a moment (2.ii.a).
-    1. If it does not, the Broker returns 404 and an appropriate message is displayed to the user. We are back to 2.ii.b.
+        1. If the clientId does not exist in Autodiscover at the query moment, but the Target Cloud is registered there (i.e. this is the 1st time someone tries to authorize this app in this Target Cloud), the clientId and secret are generated now. The Target Cloud will query for them in a moment (2.ii.a).
+    1. If it does not, the Autodiscover returns 404 and an appropriate message is displayed to the user in Broker Cloud. We are back to 2.ii.b.
 5. The browser receives the target clientId (e.g. `YYY`). Browser redirects to the target instance with new clientId and all of the remaining parameters unchanged: `GET https://OBTAINED_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the target SUPLA Cloud instance falls into 2.
 
 # II. Acquiring the access token with the given authCode
