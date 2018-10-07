@@ -1,3 +1,11 @@
+# Glossary
+| Term | Definition |
+| ------------- |-------------|
+| Autodiscover | Service |
+| Broker Cloud |  |
+| Target Cloud | |
+
+
 # I. Acquiring the authCode with the Broker
 
 1. External app tries to authenticate in the SUPLA Cloud with the following URL: `GET https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
