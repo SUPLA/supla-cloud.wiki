@@ -11,9 +11,9 @@
 
 # I. Acquiring the authCode with the Broker
 
-1. External app tries to authenticate in the SUPLA Cloud with the following URL: `GET https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
-2. SUPLA Cloud checks if `XXX` client exists in the database.
-    1. If it does, the "normal" oauth process begins. If the user authenticates successfully and grants the application, it is being given an `authCode` to the `redirect_uri` provided in the URL. AuthCode contains the target server address encoded inside. We quit this workflow.
+1. External app tries to authenticate in the Broker Cloud with the following URL: `GET https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
+2. Broker Cloud checks if `XXX` clientId exists in the database.
+    1. If it does, it means that we reached the Target Cloud so the "normal" OAuth process begins. If the user authenticates successfully and grants the application, the `authCode` is sent back to the `redirect_uri` provided in the authorization URL. AuthCode contains the Target Cloud encoded inside. We quit this workflow.
     1. If it does not exist:
         1. If the instance is authorized in the broker (i.e. user has registered it in the broker and paired via given authorization token), it queries the broker, using the given authorization token, whether it contains such clientId for its address. If it has just been created (step 4.i.a), the broker responds with clientId, secret, redirect URIs, client name and the instance creates a new OAuth client with given data and `ADMIN` type. Now we fall into 2.i. For security reasons, it should not be possible to query for the secret again.
         1. If the instance is not authorized in broker or broker did not issue a clientId/secret pair and the application has configured the `supla_oauth_broker_url` setting (this makes sense only for "our" instances svrX), the application renders a special broker-login form, that contains only username and a checkbox "custom SUPLA Cloud server". If user selects this checkbox, he must provide a custom domain name or IP address that points to his own SUPLA Cloud instance (we requie SSL here, so only a domain/IP).
