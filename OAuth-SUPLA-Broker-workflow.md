@@ -41,3 +41,14 @@
 # III. Acquiring the access token with the given refresh token
 
 This is achieved in the same way as II, because the refresh token has the Target Cloud address encoded inside, too.
+
+# IV. Updating public OAuth Client data in Target Cloud when it is changed in Autodiscover
+
+## Redirect URIs
+When, during the authorization request (I.5), Target Cloud discovers that the `redirect_uri` parameter points at URI that is not whitelisted in the client's details, it queries the Autodiscover for the current Client's redirect URIs for the given mapped client id, prior to returning an error to the user. If the allowed redirect URIs have been changed, they are stored in the Target Cloud's database and the authorization can be continued.
+
+## Secret
+When, during the token issuing (II.4), Target Cloud discovers that the `secret` given for the Client is wrong, it queries the Autodiscover for the current Client's secret for given mapped clientId, prior to returning an error to the calling app. If the secret has been changed, the new secret is stored in the Target Cloud's database and the token issuing should be continued.
+
+## Public OAuth Client name or description
+If the Target Cloud owner discovers that the public OAuth Client name or description are outdated, he should update their details with provided console command. SUPLA Team will try to notify all Target Cloud owner when such need arises.
