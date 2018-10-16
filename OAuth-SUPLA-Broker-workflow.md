@@ -65,7 +65,7 @@ Available only for Broker Clouds.
 **Response example**: `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
 **Possible errors**:<br>
 * `403` if requested by a non-broker cloud
-* `404` when client id or target cloud are not known to the AD | available only for svrX brokers
+* `404` when client id or target cloud are not known to the AD
 
 ## I.2.ii.a - query for mapped client data
 
@@ -79,7 +79,7 @@ Available only for the Target Cloud given in the query, authorized by the author
 * `403` if the authorization token does not come from the target cloud given in the query
 * `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
 
-## I.2.ii.a - Update mappedClientId and secret from Target Cloud
+## I.2.ii.a - Update `mappedClientId` and `secret` from Target Cloud
 
 Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
 
@@ -92,3 +92,17 @@ Available only for the Target Cloud given in the query, authorized by the author
 * `403` if the authorization token does not come from the target cloud given in the query
 * `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
 
+## II.2.ii - Get mapped client credentials
+
+Available only for Broker Clouds.
+
+**Query scheme**: `POST /mapped-client-secret/:clientId/:targetCloudUrl`<br>
+**Query payload scheme**: `{"secret": ":publicClientSecret"}`<br>
+**Query example**: `POST /mapped-client-secret/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query payload example**: `{"secret": "sajdf29jf3982j3"}`<br>
+**Response scheme**: `{"client_id": ":mappedClientId", "secret": ":mappedClientSecret"}`<br>
+**Response example**: `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6", "secret": "77372hj832jjjdjjJJj"}`<br>
+**Possible errors**:<br>
+* `400` if clientId and target cloud are known to the AD but the given `secret` is not correct
+* `403` if requested by a non-broker cloud
+* `404` if clientId or target cloud are not known to the AD
