@@ -54,8 +54,41 @@ When, during the token issuing (II.4), Target Cloud discovers that the `secret` 
 If the Target Cloud owner discovers that the public OAuth Client name or description are outdated, he should update its details with provided console command. SUPLA Team will try to notify all Target Cloud owner when such need arises.
 
 # V. Autodiscover API
-| Reference | Query scheme and example | Response scheme and example | Possible errors | Remarks |
-| ------------- |-------------|-------------|-------------|-------------|
-| I.4. | `GET /mapped-client-id/:clientId/:targetCloudUrl`<br> `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org` | `{"mapped_client_id": ":mappedClientId"}`<br> `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6"}` | 404 when client id or target cloud are not known to the AD | available only for svrX brokers |
-| I.2.ii.a query | `GET /mapped-client-data/:clientId/:targetCloudUrl`<br> `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org` | `{"name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}` | 403 if authorization token does not come from the given target cloud, 404 if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud | available only for the Target Cloud given in the query, authorized by the given authorization token |
-| I.2.ii.a update | `POST /mapped-client-data/:clientId/:targetCloudUrl`<br> `POST /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>Payload: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}` | 204 No Content | 403 if authorization token does not come from the given target cloud, 404 if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud | available only for the Target Cloud given in the query, authorized by the given authorization token. The request is working only once, because after the execution AD replaces the clientId given in URL with clientId passed in payload. | 
+
+## I.4 - Get mapped client id
+
+Available only for Broker Clouds.
+
+**Query scheme**: `GET /mapped-client-id/:clientId/:targetCloudUrl`<br>
+**Query example**: `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Response scheme**: `{"mapped_client_id": ":mappedClientId"}`<br>
+**Response example**: `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
+**Possible errors**:<br>
+* `403` if requested by a non-broker cloud
+* `404` when client id or target cloud are not known to the AD | available only for svrX brokers
+
+## I.2.ii.a - query for mapped client data
+
+Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration.
+
+**Query scheme**: `GET /mapped-client-data/:clientId/:targetCloudUrl`<br>
+**Query example**: `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Response scheme**: `{"name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}`<br>
+**Response example**: `{"name": "SUPLA Scripts", "description": "Cool scripts", "redirectUris": ['https://supla.fracz.com/api/oauth']}`<br>
+**Possible errors**:<br>
+* `403` if the authorization token does not come from the target cloud given in the query
+* `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
+
+## I.2.ii.a - Update mappedClientId and secret from Target Cloud
+
+Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
+
+**Query scheme**: `POST /mapped-client-data/:clientId/:targetCloudUrl`<br>
+**Query payload scheme**: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
+**Query example**: `POST/mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
+**Response scheme**: *empty response with HTTP 204 status*<br>
+**Possible errors**:<br>
+* `403` if the authorization token does not come from the target cloud given in the query
+* `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
+
