@@ -11,7 +11,7 @@
 
 # I. Acquiring the authCode with the Broker Cloud
 
-1. External app tries to authenticate in the Broker Cloud with the following URL: `GET https://cloud.supla.org/auth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
+1. External app tries to authenticate in the Broker Cloud with the following URL: `GET https://cloud.supla.org/oauth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
 2. SUPLA Cloud checks if `XXX` clientId exists in the database.
     1. If it does, it means that we reached the Target Cloud so the "normal" OAuth process begins. If the user authenticates successfully and grants the application, the `authCode` is sent back to the `redirect_uri` provided in the authorization URL. AuthCode contains the Target Cloud address encoded inside. We quit this workflow.
     1. If it does not exist:
@@ -23,7 +23,7 @@
     1. If it does, the Autodiscover returns clientId for the same application in the Target Cloud (without secret!). The clientId is sent to the browser. 
         1. If the clientId does not exist in Autodiscover at the moment of query, but the Target Cloud is registered there (i.e. this is the 1st time someone tries to authorize this public OAuth client in this Target Cloud), the clientId and secret are generated now. The Target Cloud will query for them in a moment (2.ii.a). The generation process is transparent to Broker Cloud, i.e. the response is the same regardless of the situation.
     1. If it does not, the Autodiscover returns 404 and an appropriate message is displayed to the user in Broker Cloud. We are back to 2.ii.b.
-5. The browser (in Broker Cloud) receives the Target Cloud's clientId (e.g. `YYY`). Browser redirects to the Target Cloud with the new clientId and all of the remaining parameters unchanged: `GET https://TARGET_CLOUD_ADDRESS/auth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the Target Cloud instance falls into 2.
+5. The browser (in Broker Cloud) receives the Target Cloud's clientId (e.g. `YYY`). Browser redirects to the Target Cloud with the new clientId and all of the remaining parameters unchanged: `GET https://TARGET_CLOUD_ADDRESS/oauth/v2/auth?client_id=YYY&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`. With such request, the Target Cloud instance falls into 2.
 
 # II. Acquiring the access token with the given authCode
 
