@@ -52,3 +52,9 @@ When, during the token issuing (II.4), Target Cloud discovers that the `secret` 
 
 ## Public OAuth Client name or description
 If the Target Cloud owner discovers that the public OAuth Client name or description are outdated, he should update its details with provided console command. SUPLA Team will try to notify all Target Cloud owner when such need arises.
+
+# V. Autodiscover API
+| Reference | Query scheme and example | Response scheme and example | Possible errors | Remarks |
+| ------------- |-------------|-------------|-------------|-------------|
+| I.4. | `GET /mapped-client-id/:clientId/:targetCloudUrl`<br> `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org` | `{"mapped_client_id": ":mappedClientId"}`<br> `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6"}` | 404 when client id or target cloud are not known to the AD | available only for svrX brokers |
+| I.2.ii.a | `GET /mapped-client-data/:clientId/:targetCloudUrl`<br> `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org` | `{"name": ":clientName", "description": ":clientDescription", "clientId": ":clientId", "secret": ":secret", "redirectUris": [:redirectUris]}` | 403 if authorization token does not come from the given target cloud, 404 if the authorization is correct, but the client does not exist or is not mapped to the given Target Cloud | available only for the Target Cloud given in the query, authorized by the given authorization token | 
