@@ -117,16 +117,28 @@ Available only for Broker Clouds.
 * `403` if requested by a non-broker cloud
 * `404` if clientId or target cloud are not known to the AD
 
-## IV.3. Register new Target Cloud
+## IV.3. Issue registration token for new Target Cloud
 
 Available only for Broker Clouds.
 
-**Query scheme**: `POST /register-target-cloud`<br>
+**Query scheme**: `POST /target-cloud-registration-token`<br>
 **Query payload scheme**: `{"targetCloud": ":targetCloudUrl", "email": ":email"}`<br>
-**Query example**: `POST /register-target-cloud`<br>
+**Query example**: `POST /target-cloud-registration-token`<br>
 **Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "email": "example@domain.com"}`<br>
 **Response scheme**: `{"token": ":token"}`<br>
-**Response example**: `{"token": "kGK8cNGDPCHaJSHRDc7nNG3ndSXefw"}`<br>
+**Response example**: `{"token": "AALjWwJwgyuLR89esbmb7wr7YprpLy"}`<br>
 **Possible errors**:<br>
 * `403` if requested by a non-broker cloud
 * `409` if given target cloud is already registered
+
+## IV.5. Register new Target Cloud
+
+**Query scheme**: `POST /register-target-cloud`<br>
+**Query payload scheme**: `{"targetCloud": ":targetCloudUrl", "registrationToken": ":registrationToken"}`<br>
+**Query example**: `POST /register-target-cloud`<br>
+**Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "registrationToken": "AALjWwJwgyuLR89esbmb7wr7YprpLy"}`<br>
+**Response scheme**: `{"token": ":token"}`<br>
+**Response example**: `{"token": "kGK8cNGDPCHaJSHRDc7nNG3ndSXefw"}`<br>
+**Possible errors**:<br>
+* `400` if the given configured `targetCloud` URL is not the same as was entered in the registration form; it indicates a Target Cloud configuration problem, so user needs to adjust it or generate a new registration token for valid address
+* `403` if the registration token is not valid (does not exist or is expired)
