@@ -75,6 +75,7 @@ Available only for the Target Cloud given in the query, authorized by the author
 **Query example**: `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Response scheme**: `{"name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}`<br>
 **Response example**: `{"name": "SUPLA Scripts", "description": "Cool scripts", "redirectUris": ['https://supla.fracz.com/api/oauth']}`<br>
+**Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
 * `403` if the authorization token does not come from the target cloud given in the query
 * `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
@@ -88,6 +89,7 @@ Available only for the Target Cloud given in the query, authorized by the author
 **Query example**: `POST/mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
 **Response scheme**: *empty response with HTTP 204 status*<br>
+**Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
 * `403` if the authorization token does not come from the target cloud given in the query
 * `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
@@ -106,3 +108,17 @@ Available only for Broker Clouds.
 * `400` if clientId and target cloud are known to the AD but the given `secret` is not correct
 * `403` if requested by a non-broker cloud
 * `404` if clientId or target cloud are not known to the AD
+
+## Register new Target Cloud
+
+Available only for Broker Clouds.
+
+**Query scheme**: `POST /register-target-cloud`<br>
+**Query payload scheme**: `{"targetCloud": ":targetCloudUrl", "email": ":email"}`<br>
+**Query example**: `POST /register-target-cloud`<br>
+**Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "email": "example@domain.com"}`<br>
+**Response scheme**: `{"token": ":token"}`<br>
+**Response example**: `{"token": "kGK8cNGDPCHaJSHRDc7nNG3ndSXefw"}`<br>
+**Possible errors**:<br>
+* `403` if requested by a non-broker cloud
+* `409` if given target cloud is already registered
