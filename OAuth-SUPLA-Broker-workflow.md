@@ -133,7 +133,7 @@ Available only for Broker Clouds.
 
 ## IV.5. Register new Target Cloud
 
-**Query scheme**: `POST /register-target-cloud`<br>
+**Query scheme**: `POST /public-clients`<br>
 **Query payload scheme**: `{"targetCloud": ":targetCloudUrl", "registrationToken": ":registrationToken"}`<br>
 **Query example**: `POST /register-target-cloud`<br>
 **Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "registrationToken": "AALjWwJwgyuLR89esbmb7wr7YprpLy"}`<br>
@@ -142,3 +142,15 @@ Available only for Broker Clouds.
 **Possible errors**:<br>
 * `400` if the given configured `targetCloud` URL is not the same as was entered in the registration form; it indicates a Target Cloud configuration problem, so user needs to adjust it or generate a new registration token for valid address
 * `403` if the registration token is not valid (does not exist or is expired)
+
+## Fetching list of public clients
+
+**Query scheme**: `GET /public-clients`<br>
+**If-Modified header**: `If-Modified-Since: :date` where `:date` is a date in [one of the allowed formats](https://stackoverflow.com/a/13594069/878514) of the last cached response in Target Cloud<br>
+**If-Modified header example**: `If-Modified-Since: Sat, 20 Oct 2018 08:49:37 GMT`<br>
+**Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
+**Response scheme**: `[{"publicId": ":publicId", "name": ":name", "description": ":description", "redirectUris": [:redirectUris], "defaultScope": ":defaultScope"}, ...]`<br>
+**Response example**: `[{"publicId": "4_ABC", "name": "Some App", "description": "This is some app.", "redirectUris": ["https://some-app.com/auth"], "defaultScope": "account_r channels_ea"}]`<br>
+**Possible errors**:<br>
+* `304` if the client's list was not modified since the date given in the header
+* `403` if the authorization token is not valid
