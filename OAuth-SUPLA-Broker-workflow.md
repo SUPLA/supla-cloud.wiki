@@ -146,7 +146,7 @@ Available only for Broker Clouds.
 ## Fetching list of public clients
 
 **Query scheme**: `GET /public-clients?lang=:lang`<br>
-** Query example**: `GET /public-clients?lang=pl`<br>
+**Query example**: `GET /public-clients?lang=pl`<br>
 **If-Modified header**: `If-Modified-Since: :date` where `:date` is a date in [one of the allowed formats](https://stackoverflow.com/a/13594069/878514) of the last cached response in Target Cloud<br>
 **If-Modified header example**: `If-Modified-Since: Sat, 20 Oct 2018 08:49:37 GMT`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
