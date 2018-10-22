@@ -13,9 +13,11 @@
 
 1. External app tries to authenticate in the Broker Cloud with the following URL: `GET https://cloud.supla.org/oauth/v2/auth?client_id=XXX&redirect_uri=http://externalapp.com/auth&response_type=code&scope=account_r`
 2. SUPLA Cloud checks if `XXX` clientId exists in the database.
-    1. If it does, it means that we reached the Target Cloud so the "normal" OAuth process begins. If the user authenticates successfully and grants the application, the `authCode` is sent back to the `redirect_uri` provided in the authorization URL. AuthCode contains the Target Cloud address encoded inside. We quit this workflow.
+    1. If it does, it means that we reached the Target Cloud.
+       1. If the client has a reference to the public client, Target Cloud queries the AD for public clients list and updates their basic details if needed prior to displaying them in the authorization form (name, descrpition, redirectUris).
+       1. Then, the "normal" OAuth process begins. If the user authenticates successfully and grants the application, the `authCode` is sent back to the `redirect_uri` provided in the authorization URL. AuthCode contains the Target Cloud address encoded inside. We quit this workflow.
     1. If it does not exist:
-        1. If the instance is Target Cloud, it queries the Autodiscover, using the given authorization token, whether it contains such clientId for itself. If it has just been created (step 4.i.a), the Autodiscover responds with the redirect URIs, client name and descrption for the new client to create in Target Cloud. Target cloud then creates a new local OAuth client with given data and `BROKER` type. It sends back the generated mapped client id and secret to AD. AD replaces generated clientId with the mappedId given from the Target Cloud. Now we fall into 2.i. For security reasons, it should not be possible to query for the secret again. If the Autodiscover returns an error for such call, we move to the point below.
+        1. If the instance is Target Cloud, it queries the Autodiscover, using the given authorization token, whether it contains such clientId for itself. If it has just been created (step 4.i.a), the Autodiscover responds with the public clientId, redirect URIs, client name and descrption for the new client to create in Target Cloud. Target cloud then creates a new local OAuth client with given data and `BROKER` type, with a reference to the given public clientId. It sends back the generated mapped client id and secret to AD. AD replaces generated clientId with the mappedId given from the Target Cloud. Now we fall into 2.i.
         1. Else, if the instance is Broker Cloud, it renders a special broker-login form, that contains only username and a checkbox "custom SUPLA Cloud server". If user selects this checkbox, he must provide a custom domain name or IP address that points to his own Target Cloud (we requie SSL here, so only a domain/IP).
         1. If neither of above succedeed, the standard error when invalid clientId is given should be returned to the user and we quit this workflow.
 3. User fills the username and (possibly) the Target Cloud domain/IP and submits. Broker Cloud finds an appropriate address of the Target Cloud (either by autodiscovering the user by username or by using the address to the Target Cloud provided).
@@ -52,14 +54,11 @@ This is achieved in the same way as II, because the refresh token has the Target
 
 # V. Updating public OAuth Client data in Target Cloud when it is changed in Autodiscover
 
-## Redirect URIs
-When, during the authorization request (I.5), Target Cloud discovers that the `redirect_uri` parameter points at URI that is not whitelisted in the client's details, it queries the Autodiscover for the current Client's redirect URIs for the given mapped client id, prior to returning an error to the user. If the allowed redirect URIs have been changed, they are stored in the Target Cloud's database and the authorization can be continued.
+## Redirect URIs, name or description
+As described in I.2.i.a., Target Clouds automatically update local mapped clients data before displaying autorization form, using the AD public clients catalog.
 
-## Secret
-When, during the token issuing (II.4), Target Cloud discovers that the `secret` given for the Client is wrong, it queries the Autodiscover for the current Client's secret for given mapped clientId, prior to returning an error to the calling app. If the secret has been changed, the new secret is stored in the Target Cloud's database and the token issuing should be continued.
-
-## Public OAuth Client name or description
-If the Target Cloud owner discovers that the public OAuth Client name or description are outdated, he should update its details with provided console command. SUPLA Team will try to notify all Target Cloud owner when such need arises.
+## Secret or public clientId
+If any of these change, we consider all issued refresh tokens and authorizations as expired. Users of this app should reauthorize themselves.
 
 # VI. Autodiscover API
 
@@ -143,7 +142,7 @@ Available only for Broker Clouds.
 * `400` if the given configured `targetCloud` URL is not the same as was entered in the registration form; it indicates a Target Cloud configuration problem, so user needs to adjust it or generate a new registration token for valid address
 * `403` if the registration token is not valid (does not exist or is expired)
 
-## Fetching list of public clients
+## I.2.i.a. Fetching list of public clients
 
 **Query scheme**: `GET /public-clients?lang=:lang`<br>
 **Query example**: `GET /public-clients?lang=pl`<br>
