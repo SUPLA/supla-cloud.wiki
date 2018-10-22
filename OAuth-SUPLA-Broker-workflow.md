@@ -69,8 +69,8 @@ Available only for Broker Clouds.
 
 **Query scheme**: `GET /mapped-client-id/:clientId/:targetCloudUrl`<br>
 **Query example**: `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
-**Response scheme**: `{"mapped_client_id": ":mappedClientId"}`<br>
-**Response example**: `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
+**Response scheme**: `{"mappedClientId": ":mappedClientId"}`<br>
+**Response example**: `{"mappedClientId": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
 **Possible errors**:<br>
 * `403` if requested by a non-broker cloud
 * `404` when client id or target cloud are not known to the AD
@@ -110,8 +110,8 @@ Available only for Broker Clouds.
 **Query payload scheme**: `{"secret": ":publicClientSecret"}`<br>
 **Query example**: `POST /mapped-client-secret/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"secret": "sajdf29jf3982j3"}`<br>
-**Response scheme**: `{"client_id": ":mappedClientId", "secret": ":mappedClientSecret"}`<br>
-**Response example**: `{"mapped_client_id": "78_sdDH7sdnhDS&hfds6sd6fds6", "secret": "77372hj832jjjdjjJJj"}`<br>
+**Response scheme**: `{"clientId": ":mappedClientId", "secret": ":mappedClientSecret"}`<br>
+**Response example**: `{"mappedClientId": "78_sdDH7sdnhDS&hfds6sd6fds6", "secret": "77372hj832jjjdjjJJj"}`<br>
 **Possible errors**:<br>
 * `400` if clientId and target cloud are known to the AD but the given `secret` is not correct
 * `403` if requested by a non-broker cloud
