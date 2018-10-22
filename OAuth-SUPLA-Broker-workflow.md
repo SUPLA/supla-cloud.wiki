@@ -81,8 +81,8 @@ Available only for the Target Cloud given in the query, authorized by the author
 
 **Query scheme**: `GET /mapped-client-data/:clientId/:targetCloudUrl`<br>
 **Query example**: `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
-**Response scheme**: `{"name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}`<br>
-**Response example**: `{"name": "SUPLA Scripts", "description": "Cool scripts", "redirectUris": ['https://supla.fracz.com/api/oauth']}`<br>
+**Response scheme**: `{"publicClientId": ":publicClientId", "name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}`<br>
+**Response example**: `{"publicClientId": "3_asjf27893fjf9", "name": "SUPLA Scripts", "description": "Cool scripts", "redirectUris": ['https://supla.fracz.com/api/oauth']}`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
 * `403` if the authorization token does not come from the target cloud given in the query
@@ -93,9 +93,9 @@ Available only for the Target Cloud given in the query, authorized by the author
 Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
 
 **Query scheme**: `POST /mapped-client-data/:clientId/:targetCloudUrl`<br>
-**Query payload scheme**: `{"publicClientId": ":publicClientId", "clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
+**Query payload scheme**: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
 **Query example**: `POST/mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
-**Query payload example**: `{"publicClientId": "23_fdhsjdfh7fhdsjh7", "clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
+**Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
 **Response scheme**: *empty response with HTTP 204 status*<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
