@@ -17,7 +17,7 @@
        1. If the client has a reference to the public client, Target Cloud queries the AD for public clients list and updates their basic details if needed prior to displaying them in the authorization form (name, descrpition, redirectUris).
        1. Then, the "normal" OAuth process begins. If the user authenticates successfully and grants the application, the `authCode` is sent back to the `redirect_uri` provided in the authorization URL. AuthCode contains the Target Cloud address encoded inside. We quit this workflow.
     1. If it does not exist:
-        1. If the instance is Target Cloud, it queries the Autodiscover, using the given authorization token, whether it contains such clientId for itself. If it has just been created (step 4.i.a), the Autodiscover responds with the public clientId, redirect URIs, client name and descrption for the new client to create in Target Cloud. Target cloud then creates a new local OAuth client with given data and `BROKER` type, with a reference to the given public clientId. It sends back the generated mapped client id and secret to AD. AD replaces generated clientId with the mappedId given from the Target Cloud. Now we fall into 2.i.
+        1. If the instance is Target Cloud, it queries the Autodiscover, using the given authorization token, whether it contains such clientId for itself. If might have just been created (step 4.i.a). The Autodiscover responds with the public clientId for the new client to create in Target Cloud. Target cloud then creates a new local OAuth client with a reference to this publicId, `BROKER` type, and client data fetched from the AD catalog. It sends back the generated mapped client id and secret to AD. AD replaces generated clientId with the mappedId given from the Target Cloud. Now we fall into 2.i.
         1. Else, if the instance is Broker Cloud, it renders a special broker-login form, that contains only username and a checkbox "custom SUPLA Cloud server". If user selects this checkbox, he must provide a custom domain name or IP address that points to his own Target Cloud (we requie SSL here, so only a domain/IP).
         1. If neither of above succedeed, the standard error when invalid clientId is given should be returned to the user and we quit this workflow.
 3. User fills the username and (possibly) the Target Cloud domain/IP and submits. Broker Cloud finds an appropriate address of the Target Cloud (either by autodiscovering the user by username or by using the address to the Target Cloud provided).
@@ -80,8 +80,8 @@ Available only for the Target Cloud given in the query, authorized by the author
 
 **Query scheme**: `GET /mapped-client-data/:clientId/:targetCloudUrl`<br>
 **Query example**: `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
-**Response scheme**: `{"publicClientId": ":publicClientId", "name": ":clientName", "description": ":clientDescription", "redirectUris": [:redirectUris]}`<br>
-**Response example**: `{"publicClientId": "3_asjf27893fjf9", "name": "SUPLA Scripts", "description": "Cool scripts", "redirectUris": ['https://supla.fracz.com/api/oauth']}`<br>
+**Response scheme**: `{"publicClientId": ":publicClientId"}`<br>
+**Response example**: `{"publicClientId": "3_asjf27893fjf9"}`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
 * `403` if the authorization token does not come from the target cloud given in the query
