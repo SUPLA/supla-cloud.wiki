@@ -74,12 +74,12 @@ Available only for Broker Clouds.
 * `403` if requested by a non-broker cloud
 * `404` when client id or target cloud are not known to the AD
 
-## I.2.ii.a - query for mapped client data
+## I.2.ii.a - query for mapped client publicId
 
 Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration.
 
-**Query scheme**: `GET /mapped-client-data/:clientId/:targetCloudUrl`<br>
-**Query example**: `GET /mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query scheme**: `GET /mapped-client-public-id/:mappedClientId/:targetCloudUrl`<br>
+**Query example**: `GET /mapped-client-public-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Response scheme**: `{"publicClientId": ":publicClientId"}`<br>
 **Response example**: `{"publicClientId": "3_asjf27893fjf9"}`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
@@ -91,9 +91,9 @@ Available only for the Target Cloud given in the query, authorized by the author
 
 Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
 
-**Query scheme**: `POST /mapped-client-data/:clientId/:targetCloudUrl`<br>
+**Query scheme**: `POST /mapped-client-credentials/:mappedClientId/:targetCloudUrl`<br>
 **Query payload scheme**: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
-**Query example**: `POST/mapped-client-data/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query example**: `POST/mapped-client-credentials/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
 **Response scheme**: *empty response with HTTP 204 status*<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
