@@ -30,3 +30,6 @@
 | `WEIGHTSENSOR` |  |  |  |   |  |  |
 | `WEATHER_STATION` |  |  |  |   |  |  |
 | `STAIRCASETIMER` | on time in 0.1s, 0 - 36000  |  |  |   |  |  |
+| `ELECTRICITYMETER`  |  |  |  |   |  |  |
+| `GASMETER`  |  |  |  |   |  |  |
+| `WATERMETER`  |  |  |  |   |  |  |
