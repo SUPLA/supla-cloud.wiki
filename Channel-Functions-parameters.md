@@ -30,6 +30,6 @@
 | `WEIGHTSENSOR` |  |  |  |   |  |  |
 | `WEATHER_STATION` |  |  |  |   |  |  |
 | `STAIRCASETIMER` | on time in 0.1s, 0 - 36000  |  |  |   |  |  |
-| `ELECTRICITYMETER`  |  |  |  |   |  |  |
-| `GASMETER`  |  |  |  |   |  |  |
+| `ELECTRICITYMETER`  |  | price per unit 0 - 1000 / 100 (0.01 precision) | impulses/unit 0-1000000 | currency (empty or /^[A-Z]{3}$/) | custom unit (empty or string length <= 4 ) - *only when channel type is set to IMPULSECOUNTER |  |
+| `GASMETER`  |  | price per unit 0 - 1000 / 100 (0.01 precision) | impulses/unit 0-1000000 | currency (empty or /^[A-Z]{3}$/) | custom unit (empty or string length <= 4 ) |  |
 | `WATERMETER`  |  | price per unit 0 - 1000 / 100 (0.01 precision) | impulses/unit 0-1000000 | currency (empty or /^[A-Z]{3}$/) | custom unit (empty or string length <= 4 ) |  |
