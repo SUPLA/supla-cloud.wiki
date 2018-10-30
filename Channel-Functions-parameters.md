@@ -32,4 +32,4 @@
 | `STAIRCASETIMER` | on time in 0.1s, 0 - 36000  |  |  |   |  |  |
 | `ELECTRICITYMETER`  |  |  |  |   |  |  |
 | `GASMETER`  |  |  |  |   |  |  |
-| `WATERMETER`  |  |  |  |   |  |  |
+| `WATERMETER`  |  | price per unit 0 - 1000 / 100 (0.01 precision) | impulses/unit 0-1000000 | currency (empty or /^[A-Z]{3}$/) | custom unit (empty or string length <= 4 ) |  |
