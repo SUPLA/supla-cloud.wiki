@@ -132,7 +132,7 @@ Available only for Broker Clouds.
 
 ## IV.5. Register new Target Cloud
 
-**Query scheme**: `POST /public-clients`<br>
+**Query scheme**: `POST /register-target-cloud`<br>
 **Query payload scheme**: `{"targetCloud": ":targetCloudUrl", "registrationToken": ":registrationToken"}`<br>
 **Query example**: `POST /register-target-cloud`<br>
 **Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "registrationToken": "AALjWwJwgyuLR89esbmb7wr7YprpLy"}`<br>
@@ -144,13 +144,12 @@ Available only for Broker Clouds.
 
 ## I.2.i.a. Fetching list of public clients
 
-**Query scheme**: `GET /public-clients?lang=:lang`<br>
-**Query example**: `GET /public-clients?lang=pl`<br>
+**Query scheme**: `GET /public-clients`<br>
 **If-Modified header**: `If-Modified-Since: :date` where `:date` is a date in [one of the allowed formats](https://stackoverflow.com/a/13594069/878514) of the last cached response in Target Cloud<br>
 **If-Modified header example**: `If-Modified-Since: Sat, 20 Oct 2018 08:49:37 GMT`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Response scheme**: `[{"publicId": ":publicId", "name": ":name", "description": ":description", "longDescription": ":longDescription", "websiteUrl": ":websiteUrl", "redirectUris": [:redirectUris], "defaultScope": ":defaultScope", "defaultRedirectUri": ":defaultRedirectUri"}, ...]`<br>
-**Response example**: `[{"publicId": "4_ABC", "name": "Some App", "description": "This is some app.", "longDescription": "This is long description. May even use a <b>HTML!</b>.", "websiteUrl": "https://some-app.com", "redirectUris": ["https://some-app.com/auth"], "defaultScope": "account_r channels_ea", "defaultRedirectUri": "https://some-app.com/auth"}]`<br>
+**Response example**: `[{"publicId": "4_ABC", "name": "Some App", "description": {"EN": "This is some app."}, "longDescription": {"EN": "This is long description. May even use a <b>HTML!</b>."}, "websiteUrl": "https://some-app.com", "redirectUris": ["https://some-app.com/auth"], "defaultScope": "account_r channels_ea", "defaultRedirectUri": "https://some-app.com/auth"}]`<br>
 **Internationalization**: The `description` and `longDescription` can be sent as a string (as shown above) or an object, where keys refer to the locales supported by the SUPLA Cloud. Example: `"descripition": {"pl": "Polski opis", "en": "English description"}`<br>
 **Possible errors**:<br>
 * `304` if the client's list was not modified since the date given in the header
