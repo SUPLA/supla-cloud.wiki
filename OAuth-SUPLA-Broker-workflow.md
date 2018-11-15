@@ -66,7 +66,7 @@ If any of these change, we consider all issued refresh tokens and authorizations
 
 Available only for Broker Clouds.
 
-**Query scheme**: `GET /mapped-client-id/:clientId/:targetCloudUrl`<br>
+**Query scheme**: `GET /mapped-client-id/:publicClientId/:targetCloudUrl`<br>
 **Query example**: `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Response scheme**: `{"mappedClientId": ":mappedClientId"}`<br>
 **Response example**: `{"mappedClientId": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
@@ -76,7 +76,7 @@ Available only for Broker Clouds.
 
 ## I.2.ii.a - query for mapped client publicId
 
-Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration.
+Available only for the Target Cloud given in the query, authorized by the authorization token issued during the Target Cloud registration.
 
 **Query scheme**: `GET /mapped-client-public-id/:mappedClientId/:targetCloudUrl`<br>
 **Query example**: `GET /mapped-client-public-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
