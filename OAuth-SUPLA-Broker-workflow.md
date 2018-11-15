@@ -105,7 +105,7 @@ Available only for the Target Clouds. The request results in replacing current `
 
 Available only for Broker Clouds.
 
-**Query scheme**: `POST /mapped-client-secret/:clientId/:targetCloudUrl`<br>
+**Query scheme**: `POST /mapped-client-secret/:publicClientId/:targetCloudUrl`<br>
 **Query payload scheme**: `{"secret": ":publicClientSecret"}`<br>
 **Query example**: `POST /mapped-client-secret/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"secret": "sajdf29jf3982j3"}`<br>
