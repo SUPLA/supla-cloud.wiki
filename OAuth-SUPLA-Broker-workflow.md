@@ -79,7 +79,7 @@ Available only for Broker Clouds.
 Available only for the Target Clouds.
 
 **Query scheme**: `GET /mapped-client-public-id/:mappedClientId`<br>
-**Query example**: `GET /mapped-client-public-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query example**: `GET /mapped-client-public-id/2_dhSHdnwelknfdsnjEDnjfdsjne`<br>
 **Response scheme**: `{"publicClientId": ":publicClientId"}`<br>
 **Response example**: `{"publicClientId": "3_asjf27893fjf9"}`<br>
 **Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
@@ -93,7 +93,7 @@ Available only for the Target Clouds. The request results in replacing current `
 
 **Query scheme**: `POST /mapped-client-credentials/:mappedClientId`<br>
 **Query payload scheme**: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
-**Query example**: `POST/mapped-client-credentials/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query example**: `POST/mapped-client-credentials/2_dhSHdnwelknfdsnjEDnjfdsjne`<br>
 **Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
 **Response scheme**: *empty response with HTTP 204 status*<br>
 **Authorization header**: `Authorization: Bearer 1_kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
