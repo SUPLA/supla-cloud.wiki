@@ -76,9 +76,9 @@ Available only for Broker Clouds.
 
 ## I.2.ii.a - query for mapped client publicId
 
-Available only for the Target Cloud given in the query, authorized by the authorization token issued during the Target Cloud registration.
+Available only for the Target Clouds.
 
-**Query scheme**: `GET /mapped-client-public-id/:mappedClientId/:targetCloudUrl`<br>
+**Query scheme**: `GET /mapped-client-public-id/:mappedClientId`<br>
 **Query example**: `GET /mapped-client-public-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Response scheme**: `{"publicClientId": ":publicClientId"}`<br>
 **Response example**: `{"publicClientId": "3_asjf27893fjf9"}`<br>
@@ -89,14 +89,14 @@ Available only for the Target Cloud given in the query, authorized by the author
 
 ## I.2.ii.a - Update `mappedClientId` and `secret` from Target Cloud
 
-Available only for the Target Cloud given in the query, authorized by the authorization token issues during the Target Cloud registration. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
+Available only for the Target Clouds. The request results in replacing current `mappedClientId` and `secret` to the `clientId` and `secret` given in the request.
 
-**Query scheme**: `POST /mapped-client-credentials/:mappedClientId/:targetCloudUrl`<br>
+**Query scheme**: `POST /mapped-client-credentials/:mappedClientId`<br>
 **Query payload scheme**: `{"clientId": ":generatedClientId", "secret": ":generatedSecret"}`<br>
 **Query example**: `POST/mapped-client-credentials/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"clientId": "3_Djsfsd7fsadf", "secret": "asdlkfjasldkjfafw3232"}`<br>
 **Response scheme**: *empty response with HTTP 204 status*<br>
-**Authorization header**: `Authorization: Bearer kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
+**Authorization header**: `Authorization: Bearer 1_kGK8cNGDPCHaJSHRDc7nNG3ndSXefw`<br>
 **Possible errors**:<br>
 * `403` if the authorization token does not come from the target cloud given in the query
 * `404` if the authorization is correct, but the client id does not exist or is not mapped to the given Target Cloud
@@ -137,7 +137,7 @@ Available only for Broker Clouds.
 **Query example**: `POST /register-target-cloud`<br>
 **Query payload example**: `{"targetCloud": "https://my-private-cloud.com", "registrationToken": "AALjWwJwgyuLR89esbmb7wr7YprpLy"}`<br>
 **Response scheme**: `{"token": ":token"}`<br>
-**Response example**: `{"token": "kGK8cNGDPCHaJSHRDc7nNG3ndSXefw"}`<br>
+**Response example**: `{"token": "1_kGK8cNGDPCHaJSHRDc7nNG3ndSXefw"}`<br>
 **Possible errors**:<br>
 * `400` if the given configured `targetCloud` URL is not the same as was entered in the registration form; it indicates a Target Cloud configuration problem, so user needs to adjust it or generate a new registration token for valid address
 * `403` if the registration token is not valid (does not exist or is expired)
