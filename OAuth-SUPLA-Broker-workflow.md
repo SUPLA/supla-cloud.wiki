@@ -66,8 +66,8 @@ If any of these change, we consider all issued refresh tokens and authorizations
 
 Available only for Broker Clouds.
 
-**Query scheme**: `GET /mapped-client-id/:publicClientId/:targetCloudUrl`<br>
-**Query example**: `GET /mapped-client-id/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query scheme**: `GET /mapped-client/:publicClientId/:targetCloudUrl`<br>
+**Query example**: `GET /mapped-client/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Response scheme**: `{"mappedClientId": ":mappedClientId"}`<br>
 **Response example**: `{"mappedClientId": "78_sdDH7sdnhDS&hfds6sd6fds6"}`<br>
 **Possible errors**:<br>
@@ -105,9 +105,9 @@ Available only for the Target Clouds. The request results in replacing current `
 
 Available only for Broker Clouds.
 
-**Query scheme**: `POST /mapped-client-secret/:publicClientId/:targetCloudUrl`<br>
+**Query scheme**: `POST /mapped-client/:publicClientId/:targetCloudUrl`<br>
 **Query payload scheme**: `{"secret": ":publicClientSecret"}`<br>
-**Query example**: `POST /mapped-client-secret/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
+**Query example**: `POST /mapped-client/2_dhSHdnwelknfdsnjEDnjfdsjne/https%3A%2F%2Fsvr3.supla.org`<br>
 **Query payload example**: `{"secret": "sajdf29jf3982j3"}`<br>
 **Response scheme**: `{"clientId": ":mappedClientId", "secret": ":mappedClientSecret"}`<br>
 **Response example**: `{"mappedClientId": "78_sdDH7sdnhDS&hfds6sd6fds6", "secret": "77372hj832jjjdjjJJj"}`<br>
