@@ -10,6 +10,8 @@
 
 # Marking translations in sources
 
+For a string to be collected by extraction mechanism from sources, you need to mark it. Please find all of the markings below. They are given in the preferred order.
+
 1. Use `vue-i18n` function to translate static content. The following constucts used in Vue components will automatically extract translations: `$t('SUPLA')`, `$t("SUPLA")`, `$t("SUPLA {var}", {var: state})`, `this.$t('SUPLA')`; the following WILL NOT: ``$t(`SUPLA ${var}`)``
 1. Mark string in the current line with `// i18n` comment (works in PHP and JS); there must be ONLY ONE string in that line.
 1. If you desing a component that translates its properties inside, name them explicite with `-i18n` suffix. I.e. the component should declare for example `props: ['titleI18n']` and you use it like `title-i18n="Text to translate"`.
