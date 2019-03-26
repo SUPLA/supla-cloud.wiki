@@ -63,7 +63,7 @@ Authorization: Bearer MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZj
 
 We assume you have an OAuth app and you know its clientId `1_abc` and secret `XYZ` and that the redirect URI used for authorization is `https://your-app.com/authorize`.
 
-1. You choose the required [scopes](https://github.com/SUPLA/supla-cloud/wiki/OAuth-scopes) you need to have in order for your integration to work correctly. Here we ask for `account_r iodevices_r channels_ea channels_r offline_access`. You prepare a button in your application (`Authorize` or something like that) that takes your users to the SUPLA Authorization URL:
+1. You choose the required [scopes](https://github.com/SUPLA/supla-cloud/wiki/OAuth-scopes) you need to have in order for your integration to work correctly. Here we ask for `account_r iodevices_r channels_ea channels_r offline_access`. You prepare a button in your application (`Authorize` or something like that) that takes your users to the SUPLA Authorization URL. As per OAuth2 flow, the `state` parameter can be used by your application to identify the authorization request.
   * if your app is public: 
     
         https://cloud.supla.org/oauth/v2/auth?client_id=1_abc&redirect_uri=https://your-app.com/authorize&state=123&response_type=code&scope=account_r%20iodevices_r%20channels_ea%20channels_r%20offline_access
@@ -72,5 +72,52 @@ We assume you have an OAuth app and you know its clientId `1_abc` and secret `XY
 
         https://yoursupla.yourraspberry.com/oauth/v2/auth?client_id=1_abc&redirect_uri=https://your-app.com/authorize&state=123&response_type=code&scope=account_r%20iodevices_r%20channels_ea%20channels_r%20offline_access
 
-  * in either way, the user will see an authentication form
-    
+2. In either way, the user will see an authentication form
+
+   ![](https://raw.githubusercontent.com/wiki/SUPLA/supla-cloud/images/oauth-1.png)
+
+   And then, authorization form for your application and the scopes you have requested for.
+
+   ![](https://raw.githubusercontent.com/wiki/SUPLA/supla-cloud/images/oauth-2.png)
+
+3. When user grants access to your account, they are being redirected back to your redirect URI, passing and `code` and `state` parameters. Example redirection URL:
+
+       https://your-app.com/authorize?code=Yjc4OTc5MTUxNDQ4NjhhYmUxNGI5YThmY2M0MWFiYTdhOTJlMzVhODA0MjU3YTBiNTEwZGQzYWVjMGQ1ZDBjZQ.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw%3D%3D&state=123
+
+4. When your app receives the auth code, you want to use it immediately to issue an access token (and refresh token, if you asked for `offline_access` scope). The given authorization code is valid for approx 30 seconds only. Therefore, your application, should query the SUPLA Cloud back with given auth code and app's secret to obtain a new access token for the user. The request should be a `POST` to `https://cloud.supla.org/oauth/v2/token` (or your server URL for local OAuth apps) with the `ContentType: application/json` header and the following body:
+
+       {
+         "grant_type": "authorization_code",
+         "client_id": "1_abc",
+         "client_secret": "XYZ",
+         "redirect_uri": "https://your-app.com/authorize",
+         "code": "Yjc4OTc5MTUxNDQ4NjhhYmUxNGI5YThmY2M0MWFiYTdhOTJlMzVhODA0MjU3YTBiNTEwZGQzYWVjMGQ1ZDBjZQ.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw=="
+       }
+
+5. If everything is ok, SUPLA Cloud responds you with the new user access token:
+
+       {
+         "access_token": "ZmFmNDk5OThkYjQ1N2I5ZmQxMmY4NzAxYTNlZjRjMDc4MTRiN2E3MmQwMWJmYjlmZGJlN2I1Y2RhMjQyYTc4MQ.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw==",
+         "refresh_token": "YmFlODViYmVkMDFkMGUyNGRhYWMzNTY3MTAyOWY1ZjU5MzBlZmIyYWQyYTU3M2IyOWM5ZDg4NjdjZTQ4NTJlMQ.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw==",
+         "expires_in": 3610,
+         "token_type": "bearer",
+         "scope": "account_r iodevices_r channels_ea channels_r offline_access",
+         "target_url": "https://svr3.supla.org"
+       }
+
+   It's good idea to verify now, if the granted scopes are the same as you asked for, as users can manipulate the authorization URLs. The `target_url` is the same as encoded inside the token and is passed here only for your convenience.
+
+6. Now, the obtained access token and (possibly) refresh token should be stored in your app. It may interact with the SUPLA Cloud API on behalf of the user that has granted access for your application by providing an approriate `Authorization` header to all requests (see above).
+
+7. If the access token is about to expire or if it has been expired (you hit 401 API Error), your app may want to refresh the token with the refresh token provided. In order to do so, execute a `POST` request to `https://cloud.supla.org/oauth/v2/token` (or your server URL for local OAuth apps) with the `ContentType: application/json` header and the following body:
+
+       {
+         "grant_type": "refresh_token",
+         "client_id": "1_abc",
+         "client_secret": "XYZ",
+         "refresh_token": "YmFlODViYmVkMDFkMGUyNGRhYWMzNTY3MTAyOWY1ZjU5MzBlZmIyYWQyYTU3M2IyOWM5ZDg4NjdjZTQ4NTJlMQ.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw=="
+       }
+
+   The response for such request is the same as for issuing the token with the authorization code.
+
+If a user has already granted your application before and you ask for the same scopes with the authorization URL (point 1), user will be immediately redirected back to your application after authenticating in SUPLA Cloud (without authorization form). However, if you need to change the scopes (i.e. ask for more access), your users must reauthorize your by repeating the authorization process.
