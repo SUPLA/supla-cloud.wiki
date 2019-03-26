@@ -8,12 +8,29 @@ SUPLA Cloud API implements [OAuth2 `authorization-code` flow](https://oauth.net/
 
 OAuth apps allow to leverage SUPLA Cloud API. Every user that wants to use your app will be asked to authorize it. Provided that access has been granted by the user, your app will be given an `authCode` that you will use to issue an access token for the given user. Depending on the [scope](https://github.com/SUPLA/supla-cloud/wiki/OAuth-scopes) you ask for during the authorization, the token can be used to call different API endpoints.
 
-OAuth URLs for official SUPLA Cloud:
+OAuth URLs for official SUPLA Cloud for public applications:
 
 * Authorization URL: `https://cloud.supla.org/oauth/v2/auth`
 * Token URL: `https://cloud.supla.org/oauth/v2/token`
 
 The access tokens are issued for approx 1 hour. In order to refresh the token without repeated user authorization, your app should ask for [offline access scope](https://github.com/SUPLA/supla-cloud/wiki/OAuth-scopes) and then use the [refresh token flow](https://oauth.net/2/grant-types/refresh-token/) to gain a new access and refresh token for that user. Refresh tokens are valid for approx 30 days.
+
+## Local OAuth Apps
+
+By default, the OAuth app you create in your account is local, i.e. is accessible only on the server that you have your account on. It may be either one of our official `svrX.supla.org` instances or your private server. In order to authenticate private application, you must point the authorization URL directly to the instance, e.g.:
+
+* Authorization URL: `https://svr3.supla.org/oauth/v2/auth` or `https://yoursupla.yourraspberry.com/oauth/v2/auth`
+* Token URL: `https://svr3.supla.org/oauth/v2/token` or `https://yoursupla.yourraspberry.com/oauth/v2/token`
+
+The rest of the flow stays the same.
+
+## Public OAuth apps
+
+OAuth apps can be made public, i.e. available in the apps catalog. Such apps can be used in any SUPLA Cloud instance: official one and registered private SUPLA Clouds. Apps catalog is available at [https://cloud.supla.org/apps](https://cloud.supla.org/apps). If you want your application to be public and available for anyone, feel free to contact us with the application details and purpose. You will find the contact details at [https://supla.org](https://supla.org).
+
+## Registering your private SUPLA Cloud
+
+TODO
 
 # Personal Access Tokens
 
@@ -32,7 +49,7 @@ MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZjQyYTM0NzY3ZDBhODQzOTBm
 If you decode the URL part, you will find out that it has been issued by the `https://svr3.supla.org` and this is the
 target SUPLA Cloud that will recognize it and allow its access.
 
-Keep in mind that the OAuth2 flow always uses the `https://cloud.supla.org` for issuing and refreshing access tokens, regardles of the target SUPLA Cloud. This is achieved by implementing an [OAuth SUPLA Broker Workflow](https://github.com/SUPLA/supla-cloud/wiki/OAuth-SUPLA-Broker-workflow) The encoded target URL should be used only after the access has been granted by cloud.supla.org.
+Keep in mind that the OAuth2 flow always uses the `https://cloud.supla.org` for issuing and refreshing access tokens for public apps, regardles of the target SUPLA Cloud. This is achieved by implementing an [OAuth SUPLA Broker Workflow] (https://github.com/SUPLA/supla-cloud/wiki/OAuth-SUPLA-Broker-workflow) The encoded target URL should be used only after the access has been granted by cloud.supla.org.
 
 # Token usage
 
@@ -41,3 +58,5 @@ The token should be sent in the `Authorization` header with a `Bearer` scheme. E
 ```
 Authorization: Bearer MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZjQyYTM0NzY3ZDBhODQzOTBmNDkwZg.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw==
 ```
+
+# Example OAuth flow
