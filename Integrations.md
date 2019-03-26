@@ -1,6 +1,6 @@
 # API documentation
 
-Every SUPLA Cloud instance has its own interactive API documentation available at `/api/docs.html` URL. You will find link to these docs on My Account -> Integrations -> My OAuth apps page.
+Every SUPLA Cloud instance has its own interactive API documentation available at `/api-docs` URL. You will find link to these docs on My Account -> Integrations -> My OAuth apps page.
 
 # OAuth Apps
 
