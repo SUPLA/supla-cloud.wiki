@@ -60,3 +60,17 @@ Authorization: Bearer MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZj
 ```
 
 # Example OAuth flow
+
+We assume you have an OAuth app and you know its clientId `1_abc` and secret `XYZ` and that the redirect URI used for authorization is `https://your-app.com/authorize`.
+
+1. You choose the required [scopes](https://github.com/SUPLA/supla-cloud/wiki/OAuth-scopes) you need to have in order for your integration to work correctly. Here we ask for `account_r iodevices_r channels_ea channels_r offline_access`. You prepare a button in your application (`Authorize` or something like that) that takes your users to the SUPLA Authorization URL:
+  * if your app is public: 
+    
+        https://cloud.supla.org/oauth/v2/auth?client_id=1_abc&redirect_uri=https://your-app.com/authorize&state=123&response_type=code&scope=account_r%20iodevices_r%20channels_ea%20channels_r%20offline_access
+
+  * if not, you should use your server host instead: 
+
+        https://yoursupla.yourraspberry.com/oauth/v2/auth?client_id=1_abc&redirect_uri=https://your-app.com/authorize&state=123&response_type=code&scope=account_r%20iodevices_r%20channels_ea%20channels_r%20offline_access
+
+  * in either way, the user will see an authentication form
+    
