@@ -17,4 +17,5 @@ Please refer to the table below to udnerstand what [`SET_RGBW_PARAMETERS` channe
 | `{"color": "0xAA0000"}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hue": 0, "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hsv": {"hue": 0, "saturation": 100, "value": 67}}`|`{"color": "0xAA0000", "color_brightness": 67}`|
+| `{"hsv": {"hue": 0, "saturation": 100, "value": 100}, "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hsv": {"hue": 139, "saturation": 90, "value": 82}}`|`{"color": "0x15D151", "color_brightness": 82}`|
