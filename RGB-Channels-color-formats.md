@@ -14,7 +14,7 @@ Please refer to the table below to udnerstand what [`SET_RGBW_PARAMETERS` channe
 | `{"color": 16711680}`|`{"color": "0xFF0000", "color_brightness": 100}`|
 | `{"rgb": {"red": 255, "green": 0, "blue": 0}, "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"rgb": {"red": 255, "green": 0, "blue": 0}}`|`{"color": "0xFF0000", "color_brightness": 100}`|
-| `{"rgb": {"red": 192, "green": 0, "blue": 0}}`|`{"color": "0xAA0000", "color_brightness": 67}`|
+| `{"rgb": {"red": 170, "green": 0, "blue": 0}}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hue": 0}`|`{"color": "0xFF0000", "color_brightness": <<same as before>>}`|
 | `{"hsv": {"hue": 0, "saturation": 100, "value": 100}}`|`{"color": "0xFF0000", "color_brightness": 100}`|
 | `{"color": "0xFF0000", "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
