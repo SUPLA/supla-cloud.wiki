@@ -23,4 +23,4 @@ Please refer to the table below to udnerstand what [`SET_RGBW_PARAMETERS` channe
 | `{"hsv": {"hue": 0, "saturation": 100, "value": 67}}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hsv": {"hue": 0, "saturation": 100, "value": 100}, "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
 | `{"hsv": {"hue": 139, "saturation": 90, "value": 82}}`|`{"color": "0x15D151", "color_brightness": 82}`|
-| `{"color": "random"}`|`{"color": "0x87CEFA", "color_brightness": 98}` (example)|
+| `{"color": "random"}`|`{"color": "0x87CEFA", "color_brightness": <<same as before>>}` (example)|
