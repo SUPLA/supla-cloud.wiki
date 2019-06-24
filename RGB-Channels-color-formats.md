@@ -17,7 +17,6 @@ The table below shows the valid requests you may send to the API and the resulti
 | ------------- |-------------|
 | `{"color": "0xFF0000"}`|`{"color": "0xFF0000", "color_brightness": <<same as before>>}`|
 | `{"color": 16711680}`|`{"color": "0xFF0000", "color_brightness": <<same as before>>}`|
-| `{"rgb": {"red": 255, "green": 0, "blue": 0}`|`{"color": "0xFF0000", "color_brightness": 100}`|
 | `{"rgb": {"red": 255, "green": 0, "blue": 0}}`|`{"color": "0xFF0000", "color_brightness": 100}`|
 | `{"color": "0xAA0000"}`|`{"color": "0xAA0000", "color_brightness": <<same as before>>}`|
 | `{"color": "0xAA0000", "color_brightness": 67}`|`{"color": "0xAA0000", "color_brightness": 67}`|
