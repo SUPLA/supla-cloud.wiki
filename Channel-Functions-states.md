@@ -30,3 +30,8 @@
 | `WEIGHTSENSOR` | `{}` | |
 | `WEATHER_STATION` | `{}` | | 
 | `STAIRCASETIMER` | `{"on": true}` | `on` is either `true` or `false` depending on the switch state | 
+| `ELECTRICITYMETER` | `{"support":4095, "currency":"USD", "pricePerUnit":3.5326, "totalCost":176.1962, "phases":[{"number":1, "frequency":49.78, "voltage":239.22, "current":4.952, "powerActive":59.44942, "powerReactive":90.32455, "powerApparent":41.7422, "powerFactor":3.551, "phaseAngle":242, "totalForwardActiveEnergy":49.87719, "totalReverseActiveEnergy":69.84143, "totalForwardReactiveEnergy":34.21381, "totalReverseReactiveEnergy":82.65749}]}` | The `support` is a bitmask indicating which measurements are supported by the electricity meter. See [this enumeration](https://github.com/SUPLA/supla-cloud/blob/master/src/SuplaBundle/Enums/ElectricityMeterSupportBits.php) for more info. All not supported measurements will not be present in the response. The `phases` array contains as many objects as there are phases in the meter. The `currency` and `unit` might be `null` if not supplied by the user. Such state is available only when the channel type is `ELECTRICITYMETER`. If the channel type is `IMPULSECOUNTER`, then the state will be the same as for other impulse counters, e.g. `GASMETER`. |
+| `GASMETER` | `{"totalCost":947, "pricePerUnit":500, "impulsesPerUnit":1000, "counter":1894, "calculatedValue":1.894, "currency":"USD", "unit":"m³"}` | The `currency` and `unit` might be `null` if not supplied by the user. |
+| `WATERMETER` | see above | see above |
+| `THERMOSTAT` | `{}` | |
+| `THERMOSTATHEATPOLHOMEPLUS` | `{}` | |
