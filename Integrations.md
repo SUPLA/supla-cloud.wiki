@@ -2,6 +2,10 @@
 
 Every SUPLA Cloud instance has its own interactive API documentation available at `/api-docs` URL. You will find link to these docs on My Account -> Integrations -> My OAuth apps page.
 
+Use OAuth Apps if you want to integrate your application with SUPLA and want to share it with others in a comfortable way.
+
+For personal use of API (e.g. scripts or some DIY solutions), the Personal Access Tokens might be an easier choice.
+
 # OAuth Apps
 
 SUPLA Cloud API implements [OAuth2 `authorization-code` flow](https://oauth.net/2/grant-types/authorization-code/).
@@ -30,7 +34,7 @@ OAuth apps can be made public, i.e. available in the apps catalog. Such apps can
 
 ## Registering your private SUPLA Cloud
 
-TODO
+Go to [https://cloud.supla.org/register-cloud](https://cloud.supla.org/register-cloud) and register your instance with the instructions there.
 
 # Personal Access Tokens
 
@@ -57,6 +61,11 @@ The token should be sent in the `Authorization` header with a `Bearer` scheme. E
 
 ```
 Authorization: Bearer MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZjQyYTM0NzY3ZDBhODQzOTBmNDkwZg.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw==
+```
+
+cURL (command line) example:
+```
+curl https://svr3.supla.org/api/users/current -X GET -H "Authorization: Bearer MjJjY2M2ZGZjZWZmZmUwZTM2ZDJlOTA1MDcxMTE4YjYwNTk5ODQ4ZDZmZjQyYTM0NzY3ZDBhODQzOTBmNDkwZg.aHR0cHM6Ly9zdnIzLnN1cGxhLm9yZw=="
 ```
 
 # Example OAuth flow
