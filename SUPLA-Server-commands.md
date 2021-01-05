@@ -4,6 +4,7 @@
 | `CLIENT-RECONNECT:USER_ID`  | `CLIENT-RECONNECT:1`  | <ul><li>Client app's Access ID canged</li><li>Client app enabled/disabled</li><li>Client app deleted</li><li>Demo client app disabled</li></ul> |
 | `IS-CLIENT-CONNECTED:USER_ID,CLIENT_APP_ID`  | `IS-CLIENT-CONNECTED:1,2`  | <ul><li>When fetching Client's app's state for the list</li></ul> |
 | `IS-IODEV-CONNECTED:USER_ID,DEV_ID`  | `IS-IODEV-CONNECTED:1,2`  | <ul><li>Checking IO Device connected state</li><li>Checking channel connected state</li><li>Checking channel group connected state</li></ul> |
+| `GET-X-VALUE:USER_ID,DEV_ID,CHANNEL_ID`  | `GET-CHAR-VALUE:1,2,3` `GET-RGBW-VALUE:1,2,3`  | <ul><li>Checking Channel's state</li></ul> |
 | `USER-ALEXA-CREDENTIALS-CHANGED:USER_ID`  | `USER-ALEXA-CREDENTIALS-CHANGED:1`  | <ul><li>Amazon Alexa hook settings updated</li><li>OAuth client removed</li></ul> |
 | `USER-GOOGLE-HOME-CREDENTIALS-CHANGED:USER_ID`  | `USER-GOOGLE-HOME-CREDENTIALS-CHANGED:1`  | <ul><li>Google Home hook settings updated</li></ul> |
 | `USER-GOOGLE-HOME-CREDENTIALS-CHANGED:USER_ID`  | `USER-GOOGLE-HOME-CREDENTIALS-CHANGED:1`  | <ul><li>Google Home hook settings updated</li></ul> |
