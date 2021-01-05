@@ -1,0 +1,3 @@
+| Command  | Example | When? |
+| ------------- | ------------- | ------------- |
+| `USER-RECONNECT:USER_ID`  | `USER-RECONNECT:1`  | <ul><li>Access ID deleted</li><li>Access ID changed</li><li>Channel settings edited</li><li>Channel group added</li><li>Channel group edited</li><li>Channel group deleted</li><li>IO Device edited</li><li>IO Device deleted</li><li>Location edited</li><li>Location deleted</li><li>User account deleted</li></ul> |
