@@ -1,15 +1,28 @@
 | Action name | Additional parameters | Example parameters
 | ------------- |-------------|---|
-| `OPEN` |  | |
-| `CLOSE` |  | |
-| `SHUT` | <li>`percentage` an integer from 0 to 100 meaning how much to shut; optional, default 100 | `{"percentage": 40}` | 
-| `REVEAL` | <li>`percentage` an integer from 0 to 100 meaning how much to reveal; optional, default 100 | `{"percentage": 60}` |
-| `TURN_ON` |  | |
-| `TURN_OFF` |  | |
-| `TOGGLE` |  | |
-| `SET_RGBW_PARAMETERS` | <li>new color for the device in one of the [described formats](https://github.com/SUPLA/supla-cloud/wiki/RGB-Channels-color-formats)<li>`brightness` an integer from 0 to 100 meaning the brightness of the white controller (or dimmer); optional, default 0  | `{"color": "0x00FF00", "color_brightness": 70}`<br> `{"color": 362537, "color_brightness": 20, "brightness": 70}`<br> `{"brightness": 50}`<br> `{"color": "random", "color_brightness": 100}` |
-| `OPEN_CLOSE` |  | 
-| `STOP` |  |
+| `READ` (`1000`) |  |  |
+| `SET` (`2000`) |  |  |
+| `EXECUTE` (`3000`) |  |  |
+| `INTERRUPT` (`3001`) |  |  |
+| `INTERRUPT_AND_EXECUTE` (`3002`) |  |  |
+| `OPEN` (`10`) |  |  |
+| `CLOSE` (`20`) |  |  |
+| `SHUT` (`30`) | <li>`percentage` an integer from 0 to 100 meaning how much to shut; optional, default 100 | `{"percentage":40}` |
+| `REVEAL` (`40`) | <li>`percentage` an integer from 0 to 100 meaning how much to shut; optional, default 100 | `{"percentage":60}` |
+| `REVEAL_PARTIALLY` (`50`) | <li>`percentage` an integer from 0 to 100 meaning how much to shut; optional, default 100 | `{"percentage":60}` |
+| `SHUT_PARTIALLY` (`51`) | <li>`percentage` an integer from 0 to 100 meaning how much to shut; optional, default 100 | `{"percentage":40}` |
+| `TURN_ON` (`60`) |  |  |
+| `TURN_OFF` (`70`) |  |  |
+| `SET_RGBW_PARAMETERS` (`80`) | <li>new color for the device in one of the [described formats](https://github.com/SUPLA/supla-cloud/wiki/RGB-Channels-color-formats)<li>`brightness` an integer from 0 to 100 meaning the brightness of the white controller (or dimmer); optional, default 0 | `{"color":"0x00FF00","brightness":70}`<br> `{"color":362537,"color_brightness":20,"brightness":70}`<br> `{"brightness":50}`<br> `{"color":"random","color_brightness":100}` |
+| `OPEN_CLOSE` (`90`) |  |  |
+| `STOP` (`100`) |  |  |
+| `TOGGLE` (`110`) |  |  |
+| `OPEN_PARTIALLY` (`120`) |  |  |
+| `CLOSE_PARTIALLY` (`130`) |  |  |
+| `UP_OR_STOP` (`140`) |  |  |
+| `DOWN_OR_STOP` (`150`) |  |  |
+| `STEP_BY_STEP` (`160`) |  |  |
+| `COPY` (`10100`) | <li>`sourceChannelId` - the ID of the channel which state should be copied from | `{"sourceChannelId":123}` |
 
 | Channel Function        | Possible actions |
 | ------------- |-------------|
@@ -59,3 +72,11 @@
 | `ACTION_TRIGGER` (`700`) | - |
 | `DIGIGLASS_HORIZONTAL` (`800`) | `SET` (`2000`) |
 | `DIGIGLASS_VERTICAL` (`810`) | `SET` (`2000`) |
+
+
+Time: 50 ms, Memory: 6.00 MB
+
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 1, Assertions: 0, Risky: 1.
+Process finished with exit code 0
