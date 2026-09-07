@@ -1,0 +1,1 @@
+https://svr156.supla.org/oauth/v2/auth?client_id=17_26ymitzgh2tcssc8k0k08w40cssswcw0gck4ccoks48o8sk0co&scope=account_r&state=example-state&response_type=code&redirect_uri=https%3A%2F%2Fcloud.supla.org%2Fintegrations%2Fapps%2Fnew
